@@ -1,0 +1,59 @@
+details {
+  margin: 8px 0;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.omit-toggle {
+  display: block;
+  margin: 6px 0 0 16px;
+}
+
+.alg-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 8px 0 8px 16px;
+}
+
+.alg-json {
+  max-width: 100%;
+}
+
+.alg-json label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.alg-json textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+
+.alg-json .error {
+  max-width: 40ch;
+}
+
+.alg-buttons p {
+  margin: 0 0 4px;
+}
+
+.alg-buttons p:not(:first-child) {
+  margin-top: 8px;
+}
+
+.alg-buttons button {
+  display: block;
+  margin: 4px 0;
+  text-align: left;
+}
+
+#msg,
+#msg pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Payment Confirmation - Algorithm Selection</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" type="text/css" href="../style.css">
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+  <div id="contents">
+    <h1>Secure Payment Confirmation - Algorithm Selection</h1>
+    <p>This is a test website. Nothing is charged. Configure ordered COSE
+      algorithm identifiers from the
+      <a href="https://www.iana.org/assignments/cose/cose.xhtml#algorithms">IANA
+        COSE Algorithms Registry</a> for passkey enrollment
+      (<code>pubKeyCredParams</code>) and browser-bound keys
+      (<code>browserBoundPubKeyCredParams</code>). Added algorithms are appended
+      to the end; reorder by editing the JSON directly or removing and adding
+      entries.</p>
+
+    <details id="pubkey-alg-details">
+      <summary>Passkey <code>pubKeyCredParams</code> (Enrollment):
+        <code id="pubkey-summary">[-7 (ES256), -257 (RS256)]</code></summary>
+      <div class="alg-editor">
+        <div class="alg-json">
+          <label for="pubkey-json"><code>pubKeyCredParams</code> JSON</label>
+          <textarea id="pubkey-json" rows="12" cols="40" spellcheck="false" oninput="onCredParamsInput('pubKeyCredParams')">[
+  {"type": "public-key", "alg": -7},
+  {"type": "public-key", "alg": -257}
+]</textarea>
+          <div id="pubkey-error" class="error" role="alert"></div>
+        </div>
+        <div class="alg-buttons">
+          <p><strong>Classical</strong></p>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-7" aria-pressed="true" onclick="toggleCredParam('pubKeyCredParams', -7)"><span>−</span> ES256 (-7) — ECDSA w/ SHA-256</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-257" aria-pressed="true" onclick="toggleCredParam('pubKeyCredParams', -257)"><span>−</span> RS256 (-257) — RSASSA-PKCS1-v1_5 w/ SHA-256</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-8" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -8)"><span>+</span> EdDSA (-8)</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-35" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -35)"><span>+</span> ES384 (-35) — ECDSA w/ SHA-384</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-36" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -36)"><span>+</span> ES512 (-36) — ECDSA w/ SHA-512</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-37" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -37)"><span>+</span> PS256 (-37) — RSASSA-PSS w/ SHA-256</button>
+          <p><strong>Post-Quantum (RFC 9964)</strong></p>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-48" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -48)"><span>+</span> ML-DSA-44 (-48)</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-49" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -49)"><span>+</span> ML-DSA-65 (-49)</button>
+          <button type="button" data-group="pubKeyCredParams" data-alg="-50" aria-pressed="false" onclick="toggleCredParam('pubKeyCredParams', -50)"><span>+</span> ML-DSA-87 (-50)</button>
+        </div>
+      </div>
+    </details>
+
+    <details id="bbk-alg-details">
+      <summary>Browser-Bound Key <code>browserBoundPubKeyCredParams</code> (Enrollment &amp; Pay):
+        <code id="bbk-summary">[-7 (ES256), -257 (RS256)]</code></summary>
+      <label class="omit-toggle"><input type="checkbox" id="omit-bbk-params" onchange="onOmitBbkParamsChanged()"> <strong>Omit <code>browserBoundPubKeyCredParams</code> (use spec/UA default)</strong></label>
+      <div class="alg-editor">
+        <div class="alg-json">
+          <label for="bbk-json"><code>browserBoundPubKeyCredParams</code> JSON</label>
+          <textarea id="bbk-json" rows="12" cols="40" spellcheck="false" oninput="onCredParamsInput('browserBoundPubKeyCredParams')">[
+  {"type": "public-key", "alg": -7},
+  {"type": "public-key", "alg": -257}
+]</textarea>
+          <div id="bbk-error" class="error" role="alert"></div>
+        </div>
+        <div class="alg-buttons">
+          <p><strong>Classical</strong></p>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-7" aria-pressed="true" onclick="toggleCredParam('browserBoundPubKeyCredParams', -7)"><span>−</span> ES256 (-7) — ECDSA w/ SHA-256</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-257" aria-pressed="true" onclick="toggleCredParam('browserBoundPubKeyCredParams', -257)"><span>−</span> RS256 (-257) — RSASSA-PKCS1-v1_5 w/ SHA-256</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-8" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -8)"><span>+</span> EdDSA (-8)</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-35" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -35)"><span>+</span> ES384 (-35) — ECDSA w/ SHA-384</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-36" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -36)"><span>+</span> ES512 (-36) — ECDSA w/ SHA-512</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-37" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -37)"><span>+</span> PS256 (-37) — RSASSA-PSS w/ SHA-256</button>
+          <p><strong>Post-Quantum (RFC 9964)</strong></p>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-48" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -48)"><span>+</span> ML-DSA-44 (-48)</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-49" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -49)"><span>+</span> ML-DSA-65 (-49)</button>
+          <button type="button" data-group="browserBoundPubKeyCredParams" data-alg="-50" aria-pressed="false" onclick="toggleCredParam('browserBoundPubKeyCredParams', -50)"><span>+</span> ML-DSA-87 (-50)</button>
+        </div>
+      </div>
+    </details>
+
+    <p>
+      <button id="enroll-1" onclick="createPaymentCredential('AlgCred #1')">Enroll Credential #1</button>
+      <button id="enroll-2" onclick="createPaymentCredential('AlgCred #2')">Enroll Credential #2</button>
+    </p>
+    <p>
+      <button id="pay-1" onclick="onBuyClicked('AlgCred #1')">Pay $0.01 (Credential #1)</button>
+      <button id="pay-2" onclick="onBuyClicked('AlgCred #2')">Pay $0.01 (Credential #2)</button>
+    </p>
+    <p>
+      <button id="clear-messages" onclick="clearAllMessages()">Clear messages</button>
+    </p>
+  </div>
+  <pre id="msg"></pre>
+  <p>Based on the <a
+      href="https://github.com/w3c/secure-payment-confirmation">Secure Payment
+      Confirmation explainer</a>,
+    <a href="https://github.com/w3c/secure-payment-confirmation/pull/286">Add
+      browser binding to the secure payment confirmation spec</a>, and the
+    <a href="https://www.iana.org/assignments/cose/cose.xhtml#algorithms">IANA
+      COSE Algorithms Registry</a>.</p>
+  <script src="../util.js"></script>
+  <script src="../spc_util.js"></script>
+  <script src="../wpt_util.js"></script>
+  <script src="../webauthn_util.js"></script>
+  <script src="../spc_bbk_util.js"></script>
+  <script src="pr.js"></script>
+  <script src="/redirect.js"></script>
+</body>
+
+</html>

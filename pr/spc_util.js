@@ -10,19 +10,25 @@
  * @return {PublicKeyCredential} the created credential.
  */
 async function createCredential(setPaymentExtension, optionalOverrides = {}) {
-  const {userIdOverride, residentKeyOverride, additionalExtensions} =
-      optionalOverrides;
+  const {
+    userIdOverride,
+    residentKeyOverride,
+    additionalExtensions,
+    pubKeyCredParamsOverride,
+    browserBoundPubKeyCredParamsOverride,
+  } = optionalOverrides;
   const rp = {
     id: window.location.hostname,
     name: 'Rouslan Solomakhin',
   };
-  const pubKeyCredParams = [{
-    type: 'public-key',
-    alg: -7, // ECDSA, not supported on Windows.
-  }, {
-    type: 'public-key',
-    alg: -257, // RSA, supported on Windows.
-  }];
+  const pubKeyCredParams = pubKeyCredParamsOverride !== undefined ?
+      pubKeyCredParamsOverride : [{
+        type: 'public-key',
+        alg: -7, // ECDSA, not supported on Windows.
+      }, {
+        type: 'public-key',
+        alg: -257, // RSA, supported on Windows.
+      }];
   const userId = (userIdOverride !== undefined) ? userIdOverride : String(Math.random()*999999999);
   const user = {
     // Set an understandable 'username' in case the WebAuthn UX displays it
@@ -58,6 +64,10 @@ async function createCredential(setPaymentExtension, optionalOverrides = {}) {
       publicKey['extensions']['payment'] = {
         isPayment: true,
       };
+      if (browserBoundPubKeyCredParamsOverride !== undefined) {
+        publicKey['extensions']['payment']['browserBoundPubKeyCredParams'] =
+            browserBoundPubKeyCredParamsOverride;
+      }
     }
   }
 
